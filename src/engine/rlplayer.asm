@@ -117,10 +117,10 @@ _RLInitPlayer:
 ;
 ;	__ReadJOY: ReadJOY, then ConvertJOY, then RTL (at _ReadJOY)
 ;
-	_ReadJOY = $5C0A23
+	_ReadJOY = $5C0A72
 	assert (_ReadJOY&$FFFFFF) == ((((snestopc(realbase())&$00FFFFFF)+$400000))&$FFFFFF), "cached constant _ReadJOY is stale (tools/fixup.py)"
 	rtl
-	__ReadJOY = $5C0A24
+	__ReadJOY = $5C0A73
 	assert (__ReadJOY&$FFFFFF) == ((((snestopc(realbase())&$00FFFFFF)+$400000))&$FFFFFF), "cached constant __ReadJOY is stale (tools/fixup.py)"
 	pea.w lo16(_ReadJOY-1)
 	pea.w lo16(_ConvertJOY-1)
@@ -414,7 +414,7 @@ CJY8000:
 	; dbr 0
 	; dpr 0
 	; mode 'AX'
-	_ConvertJOY = $5C0BD4
+	_ConvertJOY = $5C0C23
 	assert (_ConvertJOY&$FFFFFF) == ((((snestopc(realbase())&$00FFFFFF)+$400000))&$FFFFFF), "cached constant _ConvertJOY is stale (tools/fixup.py)"
 ConvertJOY:
 	lda.w JOY1Stat	; JOY1Status
