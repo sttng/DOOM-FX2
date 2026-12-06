@@ -1,4 +1,4 @@
-# DOOM for the SNES — Super FX 2 (GSU-2)
+# DOOM for the SNES: Super FX 2 (GSU-2)
 
 SNES **DOOM** rebuilt from the 1995 [`DOOM-FX`](https://github.com/RandalLinden/DOOM-FX)
 source (Randy Linden's "Reality Engine") with [`asar`](https://github.com/RPGHacker/asar).
@@ -149,7 +149,7 @@ in the menu show the order screen. The shareware licence allows passing on
 ## Cartridge and memory map
 
 The 4 MB ROMs use map `$20`, type `$15` (Super FX + RAM + battery, 128 KB GSU
-RAM). The Super FX reads only the first 2 MB, its official limit:
+RAM). The Super FX reads only the first 2 MB, its official known limit:
 
 | file offset | CPU address | contents |
 |---|---|---|
