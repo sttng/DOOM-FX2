@@ -1,5 +1,6 @@
 #!/bin/bash
 # build.sh: make the title menus and the start screen text (titlemenus.py, startscreen.py),
+# split the music chunks into 32 KB pages (musicpage.py),
 # assemble the music driver (music/drvasm.py: src/spc700/driver.asm -> build/gen/MUSIC_D.C),
 # place the sections and refresh the cached values until stable (layout.py, fixup.py), write
 # the build id, check the graphics limits (gfxlimits.py), assemble doom.asm -> build/doom.sfc
@@ -13,6 +14,8 @@ mkdir -p build/gen	# (the logs; generated: build/gen/MUSIC_D.C)
 python3 tools/titlemenus.py --data data > build/titlemenus.log
 # the start screen's text: the PC start-up log of the data set's WAD
 python3 tools/startscreen.py --data data > build/startscreen.log
+# the music chunks in pieces of at most 32 KB, one page each
+python3 tools/musicpage.py --data data > build/musicpage.log
 # the music driver, the sound CPU's program (src/spc700/driver.asm), packed as the ROM holds it
 python3 tools/music/drvasm.py --asar "$ASAR" -o build/gen/MUSIC_D.C > build/drvasm.log
 for i in 1 2 3 4 5 6; do

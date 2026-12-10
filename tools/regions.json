@@ -1,6 +1,6 @@
 {
  "_comment": "sections placed in the CPU-only Super NES ROM (file $200000+); glob patterns",
- "MUSIC_C": "snesrom",
+ "MUSIC_C*": "snesrom",
  "*_R": "snesrom",
  "TITLE_DATA_*": "snesrom",
  "ORDER_DATA_*": "snesrom",

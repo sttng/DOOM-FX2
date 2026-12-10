@@ -351,15 +351,293 @@
   "pc": 1933312,
   "file": 950272
  },
- "MUSIC_C": {
-  "kind": "reloc",
+ "MUSIC_C0": {
+  "kind": "lorom",
   "ram": false,
   "code": false,
   "home_file": 458752,
   "real": 4653056,
   "pc": 4653056,
-  "file": 458752,
-  "crossok": true
+  "file": 458752
+ },
+ "MUSIC_C1": {
+  "kind": "lorom",
+  "ram": false,
+  "code": false,
+  "home_file": 458752,
+  "real": 4653056,
+  "pc": 4653056,
+  "file": 458752
+ },
+ "MUSIC_C2": {
+  "kind": "lorom",
+  "ram": false,
+  "code": false,
+  "home_file": 458752,
+  "real": 4653056,
+  "pc": 4653056,
+  "file": 458752
+ },
+ "MUSIC_C3": {
+  "kind": "lorom",
+  "ram": false,
+  "code": false,
+  "home_file": 458752,
+  "real": 4653056,
+  "pc": 4653056,
+  "file": 458752
+ },
+ "MUSIC_C4": {
+  "kind": "lorom",
+  "ram": false,
+  "code": false,
+  "home_file": 458752,
+  "real": 4653056,
+  "pc": 4653056,
+  "file": 458752
+ },
+ "MUSIC_C5": {
+  "kind": "lorom",
+  "ram": false,
+  "code": false,
+  "home_file": 458752,
+  "real": 4653056,
+  "pc": 4653056,
+  "file": 458752
+ },
+ "MUSIC_C6": {
+  "kind": "lorom",
+  "ram": false,
+  "code": false,
+  "home_file": 458752,
+  "real": 4653056,
+  "pc": 4653056,
+  "file": 458752
+ },
+ "MUSIC_C7": {
+  "kind": "lorom",
+  "ram": false,
+  "code": false,
+  "home_file": 458752,
+  "real": 4653056,
+  "pc": 4653056,
+  "file": 458752
+ },
+ "MUSIC_C8": {
+  "kind": "lorom",
+  "ram": false,
+  "code": false,
+  "home_file": 458752,
+  "real": 4653056,
+  "pc": 4653056,
+  "file": 458752
+ },
+ "MUSIC_C9": {
+  "kind": "lorom",
+  "ram": false,
+  "code": false,
+  "home_file": 458752,
+  "real": 4653056,
+  "pc": 4653056,
+  "file": 458752
+ },
+ "MUSIC_C10": {
+  "kind": "lorom",
+  "ram": false,
+  "code": false,
+  "home_file": 458752,
+  "real": 4653056,
+  "pc": 4653056,
+  "file": 458752
+ },
+ "MUSIC_C11": {
+  "kind": "lorom",
+  "ram": false,
+  "code": false,
+  "home_file": 458752,
+  "real": 4653056,
+  "pc": 4653056,
+  "file": 458752
+ },
+ "MUSIC_C12": {
+  "kind": "lorom",
+  "ram": false,
+  "code": false,
+  "home_file": 458752,
+  "real": 4653056,
+  "pc": 4653056,
+  "file": 458752
+ },
+ "MUSIC_C13": {
+  "kind": "lorom",
+  "ram": false,
+  "code": false,
+  "home_file": 458752,
+  "real": 4653056,
+  "pc": 4653056,
+  "file": 458752
+ },
+ "MUSIC_C14": {
+  "kind": "lorom",
+  "ram": false,
+  "code": false,
+  "home_file": 458752,
+  "real": 4653056,
+  "pc": 4653056,
+  "file": 458752
+ },
+ "MUSIC_C15": {
+  "kind": "lorom",
+  "ram": false,
+  "code": false,
+  "home_file": 458752,
+  "real": 4653056,
+  "pc": 4653056,
+  "file": 458752
+ },
+ "MUSIC_C16": {
+  "kind": "lorom",
+  "ram": false,
+  "code": false,
+  "home_file": 458752,
+  "real": 4653056,
+  "pc": 4653056,
+  "file": 458752
+ },
+ "MUSIC_C17": {
+  "kind": "lorom",
+  "ram": false,
+  "code": false,
+  "home_file": 458752,
+  "real": 4653056,
+  "pc": 4653056,
+  "file": 458752
+ },
+ "MUSIC_C18": {
+  "kind": "lorom",
+  "ram": false,
+  "code": false,
+  "home_file": 458752,
+  "real": 4653056,
+  "pc": 4653056,
+  "file": 458752
+ },
+ "MUSIC_C19": {
+  "kind": "lorom",
+  "ram": false,
+  "code": false,
+  "home_file": 458752,
+  "real": 4653056,
+  "pc": 4653056,
+  "file": 458752
+ },
+ "MUSIC_C20": {
+  "kind": "lorom",
+  "ram": false,
+  "code": false,
+  "home_file": 458752,
+  "real": 4653056,
+  "pc": 4653056,
+  "file": 458752
+ },
+ "MUSIC_C21": {
+  "kind": "lorom",
+  "ram": false,
+  "code": false,
+  "home_file": 458752,
+  "real": 4653056,
+  "pc": 4653056,
+  "file": 458752
+ },
+ "MUSIC_C22": {
+  "kind": "lorom",
+  "ram": false,
+  "code": false,
+  "home_file": 458752,
+  "real": 4653056,
+  "pc": 4653056,
+  "file": 458752
+ },
+ "MUSIC_C23": {
+  "kind": "lorom",
+  "ram": false,
+  "code": false,
+  "home_file": 458752,
+  "real": 4653056,
+  "pc": 4653056,
+  "file": 458752
+ },
+ "MUSIC_C24": {
+  "kind": "lorom",
+  "ram": false,
+  "code": false,
+  "home_file": 458752,
+  "real": 4653056,
+  "pc": 4653056,
+  "file": 458752
+ },
+ "MUSIC_C25": {
+  "kind": "lorom",
+  "ram": false,
+  "code": false,
+  "home_file": 458752,
+  "real": 4653056,
+  "pc": 4653056,
+  "file": 458752
+ },
+ "MUSIC_C26": {
+  "kind": "lorom",
+  "ram": false,
+  "code": false,
+  "home_file": 458752,
+  "real": 4653056,
+  "pc": 4653056,
+  "file": 458752
+ },
+ "MUSIC_C27": {
+  "kind": "lorom",
+  "ram": false,
+  "code": false,
+  "home_file": 458752,
+  "real": 4653056,
+  "pc": 4653056,
+  "file": 458752
+ },
+ "MUSIC_C28": {
+  "kind": "lorom",
+  "ram": false,
+  "code": false,
+  "home_file": 458752,
+  "real": 4653056,
+  "pc": 4653056,
+  "file": 458752
+ },
+ "MUSIC_C29": {
+  "kind": "lorom",
+  "ram": false,
+  "code": false,
+  "home_file": 458752,
+  "real": 4653056,
+  "pc": 4653056,
+  "file": 458752
+ },
+ "MUSIC_C30": {
+  "kind": "lorom",
+  "ram": false,
+  "code": false,
+  "home_file": 458752,
+  "real": 4653056,
+  "pc": 4653056,
+  "file": 458752
+ },
+ "MUSIC_C31": {
+  "kind": "lorom",
+  "ram": false,
+  "code": false,
+  "home_file": 458752,
+  "real": 4653056,
+  "pc": 4653056,
+  "file": 458752
  },
  "ENGINE_GSUCODE": {
   "kind": "fixed",

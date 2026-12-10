@@ -13,7 +13,7 @@ usage: wadlevels.py --wad DOOM.WAD [--wad PWAD.wad] [--zokumbsp PATH] [--keep-no
 * needs ZokumBSP (--zokumbsp, $ZOKUMBSP or zokumbsp on the PATH): the nodes
   of every map are rebuilt with it first (tools/wadnodes.py; nothing visible
   changes).  --keep-nodes: the WAD's nodes are kept where the map fits (tests)
-* a map whose BSP, AREAS, VERTEXES, SEGS and FACES exceed the one 64 KB bank
+* a map whose BSP, AREAS, VERTEXES and SEGS exceed the one 64 KB bank
   the engine reads them from gets its nodes rebuilt again, in steps until it
   fits: + merging adjacent look-alike sectors; + merging neighbours whose
   light differs by 16, then 32 (visible: printed).  When no step fits, the
@@ -141,7 +141,7 @@ def set_inc(updates, unused=(), used=()):
 
 
 BANK = 0x10000
-ONEBANK = ['BSP', 'AREAS', 'VERTEXES', 'SEGS', 'FACES']
+ONEBANK = ['BSP', 'AREAS', 'VERTEXES', 'SEGS']     # (FACES: with the sectors)
 NODE_STEPS = [('nodes rebuilt', False, 0), ('+ look-alike sectors merged', True, 0),
               ('+ light differences up to 16 merged', True, 16), ('+ light differences up to 32 merged', True, 32)]
 
@@ -173,7 +173,7 @@ def convert(wads, maps, pvs):
 
 def fit_bank(wads, lv, pvs, zokum):
     """rebuild LV's nodes until its one-bank lumps fit; False: it does not"""
-    print('%s: BSP/AREAS/VERTEXES/SEGS/FACES %d bytes, one bank holds %d' % (lv, onebank(LEV, lv), BANK))
+    print('%s: BSP/AREAS/VERTEXES/SEGS %d bytes, one bank holds %d' % (lv, onebank(LEV, lv), BANK))
     if not zokum or not shutil.which(zokum):
         print('%s: ZokumBSP not found (--zokumbsp or $ZOKUMBSP)' % lv)
         return False
@@ -187,7 +187,7 @@ def fit_bank(wads, lv, pvs, zokum):
         print('%s: %s: %s bytes' % (lv, what, size))
         if size is not None and size <= BANK:
             convert(wads + [pw], [lv], pvs)
-            real = onebank(LEV, lv)             # (the estimate's FACES are without the wall map)
+            real = onebank(LEV, lv)             # (the converted size, to be sure)
             if real <= BANK:
                 for n in notes:
                     print('   ' + n)
@@ -270,7 +270,7 @@ def main():
     if not a.keep_nodes:
         sav = node_savings(a.wad, maps, a.zokumbsp)
         rebuilt_all = [os.path.join(DATA, 'wadnodes', lv + '.wad') for lv in maps]
-        print('nodes rebuilt with ZokumBSP: %d maps, %+d bytes of BSP/AREAS/VERTEXES/SEGS/FACES' % (
+        print('nodes rebuilt with ZokumBSP: %d maps, %+d bytes of BSP/AREAS/VERTEXES/SEGS' % (
             len(maps), -sum(sav.values())))
     failed = convert(a.wad + rebuilt_all, maps, a.pvs)
     converted = [m for m in maps if m not in failed]

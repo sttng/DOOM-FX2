@@ -26,9 +26,10 @@ differ: their wall codebooks (`wallvq.py`) come from floating-point matrix
 products, which the BLAS rounds differently with the CPU's vector
 instructions.
 
-`tools/build.sh` assembles the music driver (`music/drvasm.py`), places the
-ROM sections and refreshes the cached constants until stable (`layout.py`,
-`fixup.py`), writes the build id for save games, checks the graphics limits
+`tools/build.sh` splits the music chunks into 32 KB pages (`musicpage.py`),
+assembles the music driver (`music/drvasm.py`), places the ROM sections and
+refreshes the cached constants until stable (`layout.py`, `fixup.py`),
+writes the build id for save games, checks the graphics limits
 (`gfxlimits.py`), assembles, then `romcheck.py` pads the ROM to 2 or 4 MB
 and sets the header and checksum.
 
@@ -74,8 +75,8 @@ make wadsfx    WAD=DOOM.WAD [FULL=1]                            # make fx3sfx
   converted map gets new nodes (`-np=b`: node picks that split fewer segs and
   make fewer subsectors; `-nb`: no back side for lines whose back sector is
   closed and never moves). Nothing visible changes, and the maps get smaller.
-  A map whose BSP, areas, vertexes, segs and faces still exceed one 64 KB bank
-  is rebuilt without invisible segs and with look-alike sectors merged, and
+  A map whose BSP, areas, vertexes and segs still exceed one 64 KB bank is
+  rebuilt without invisible segs and with look-alike sectors merged, and
   when the ROM is full the map that gains most is rebuilt. If a map still
   does not fit, it keeps the cartridge version (DOOM II, TNT, Plutonia: it is
   left out).
@@ -254,7 +255,8 @@ for your own use.
 
 * Sectors: 255 per map (look-alike sectors are merged above that).
 * BSP nodes and areas: 1664 each (`MaxRLVisNodes`/`MaxRLVisAreas`).
-* BSP, areas, vertexes, segs and faces of a map: one 64 KB GamePak bank.
+* BSP, areas, vertexes and segs of a map: one 64 KB GamePak bank (the faces
+  are with the sectors).
 * Level RAM image (LINES, BLOCKMAP, OBJECTS, REJECT): 43 KB; REJECT moves to
   the GamePak ROM when the rest needs the room.
 * Fixed objects: 180 per map (`MaxRLFObjects`). Movable objects: sized per
@@ -335,6 +337,14 @@ weapon picture needs a VBlank of its own when it does not fit after a third).
   in a row without the answer (`musicdrv.asm` `_SDC520`), the next command
   goes with the driver's number + 2, so the two cannot stay out of step (no
   sound effects, the fade at a level's end waiting for good).
+* **Sound effect commands:** a regular effect is two commands, volume and
+  start (`rlsound.asm` `_RLIRQUpdateSounds`). The driver often answers the
+  volume too late for the start's short wait (`_SendDriverCommandQuick`, 40
+  tries); the original then sent both again at the next IRQ and missed
+  again, so an effect waited for frames and went out with the ones queued
+  behind it, each on a voice of its own. `SoundQueueVol` marks a volume
+  already sent (the next try sends only the start), and an effect already
+  waiting is not queued again (`_RLIRQQueueSound`).
 
 ## Cartridge and memory map
 
@@ -545,6 +555,7 @@ Every script's header has the details and its usage.
 | `fixup.py` | refreshes the cached alignment pads, constants and `ds` sizes the asserts guard |
 | `gfxlimits.py` | checks walls and sprites against the engine's limits; holds the wall/sprite bank lists |
 | `romcheck.py` | pads the ROM to 2 or 4 MB, checks the header, sets the checksum |
+| `musicpage.py` | the music chunks split into pieces of at most 32 KB (a section each, inside one 32 KB page) |
 
 | Data set from your files (`make data`) | |
 |---|---|

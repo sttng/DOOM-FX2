@@ -2,8 +2,9 @@
 """
 wadnodes.py - make a PC map's renderer data smaller for the engine
 
-The engine reads a level's BSP, AREAS, VERTEXES, SEGS and FACES through one
-bank byte, so together they must fit one 64 KB ROM bank.  The SNES team cut
+The engine reads a level's BSP, AREAS, VERTEXES and SEGS through one bank
+byte, so together they must fit one 64 KB ROM bank (FACES is in the SECTORS
+bank).  The SNES team cut
 big maps down by hand; for E4M8 they merged look-alike sectors (223 -> 155)
 and rebuilt the BSP.  This tool does the same automatically:
 
@@ -113,8 +114,8 @@ def pack_pwad(name, lumps):
 
 
 def onebank_size(wads, mapname):
-    """bytes of BSP+AREAS+VERTEXES+SEGS+FACES as wad2rl.py writes them (run with --pvs wad
-    and without --walls/--masked, so FACES is approximate); None if the map does not convert"""
+    """bytes of BSP+AREAS+VERTEXES+SEGS as wad2rl.py writes them (run with --pvs wad);
+    None if the map does not convert"""
     out = tempfile.mkdtemp()
     cmd = [sys.executable, os.path.join(HERE, 'wad2rl.py'), 'convert', '--pvs', 'wad',
            '--tables', os.path.join(os.path.dirname(HERE), 'data', 'wad2rl.json'), '--out', out]
@@ -125,7 +126,7 @@ def onebank_size(wads, mapname):
         d = os.path.join(out, mapname)
         if not os.path.exists(os.path.join(d, 'BSP')):     # (NOT CONVERTED: too many sectors...)
             return None
-        return sum(os.path.getsize(os.path.join(d, k)) for k in ('BSP', 'AREAS', 'VERTEXES', 'SEGS', 'FACES'))
+        return sum(os.path.getsize(os.path.join(d, k)) for k in ('BSP', 'AREAS', 'VERTEXES', 'SEGS'))
     finally:
         shutil.rmtree(out, ignore_errors=True)
 
