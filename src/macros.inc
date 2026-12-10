@@ -264,7 +264,7 @@ endmacro
 ;
 macro EXMYMAC(lvl)
 ;
-;	BSP, AREAS, VERTEXES, SEGS, FACES (GamePak ROM, one bank)
+;	BSP, AREAS, VERTEXES, SEGS (one bank; FACES is in the part below)
 ;
 	%section(<lvl>_A)
 <lvl>BSP:
@@ -288,12 +288,10 @@ macro EXMYMAC(lvl)
 		incbin "data/RLLEV/<lvl>/SEGS"
 	endif
 <lvl>SEGSE:
-<lvl>FACES:
-	if !{use<lvl>} != 0
-		incbin "data/RLLEV/<lvl>/FACES"
-	endif
 ;
-;	SECTORS, DOORS, STAIRS, FLOORS, CEILINGS, LIFTS
+;	SECTORS, DOORS, STAIRS, FLOORS, CEILINGS, LIFTS and FACES (read by the CPU
+;	too).  The GSU reads FACES here, in the SECTORS bank (EMFACESB =
+;	EMSECTORS+2), so they do not count against the one bank above.
 ;
 	%section(<lvl>_B)
 <lvl>SECTORS:
@@ -324,6 +322,10 @@ macro EXMYMAC(lvl)
 <lvl>LIFTS:
 	if !{use<lvl>} != 0
 		incbin "data/RLLEV/<lvl>/LIFTS"
+	endif
+<lvl>FACES:
+	if !{use<lvl>} != 0
+		incbin "data/RLLEV/<lvl>/FACES"
 	endif
 ;
 ;	LEVEL RAM IMAGE: LINES, BLOCKMAP, OBJECTS (+$0000), REJECT; copied to
