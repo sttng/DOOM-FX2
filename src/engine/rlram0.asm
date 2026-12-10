@@ -45,7 +45,7 @@ FrameCount:	%ds(1)	; Initial Frame Counter
 ;
 ;	>>>   MUSIC DRIVER VARIABLES   <<<
 ;
-_MDChunkPtr:	%ds(1*3)	; Pointer within _MusicChunks
+_MDChunkPtr:	%ds(1*3)	; Pointer to a music chunk
 
 
 ;

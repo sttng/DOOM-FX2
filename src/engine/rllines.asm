@@ -19,8 +19,7 @@
 	; dpr 0
 _RLInitLineData:
 	rep #$30		; mode 'AX!'
-	lda.l EMBSP+1	; (TEMP)  = LINE.FLAGS
-	sta.b Temp+1
+	lda.l EMSECTORS+1	; (TEMP2) bank: FACES, in the SECTORS bank (EXMYMAC)
 	sta.b Temp2+1
 	lda.l EMLINES
 	clc

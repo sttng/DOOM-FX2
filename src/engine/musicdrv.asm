@@ -54,21 +54,41 @@ _MusicChunkLists:
 ;	* * * * * * *       MUSIC CHUNKTABLE       * * * * * * *
 ;
 _MusicChunkTable:
-;	LOAD.L/SIZE.W per chunk; (this port) the file is built for the chunks at
-;	$47:0000, relocated here to wherever _MusicChunks was placed
-	!__n #= filesize("data/RLDATA/MUSIC/MUSIC_T")/5
+;	LOAD.L/SIZE.W per chunk; (this port) tools/musicpage.py's table: $47:0000 +
+;	piece * $8000 + offset, turned into the CPU address in that piece's section
+	!__n #= filesize("data/RLDATA/MUSIC/MUSIC_T.P")/5
 	!__i #= 0
 	while !__i < !__n
-		dl readfile3("data/RLDATA/MUSIC/MUSIC_T", !__i*5)-$470000+_MusicChunks
-		dw readfile2("data/RLDATA/MUSIC/MUSIC_T", !__i*5+3)
+		!__a #= readfile3("data/RLDATA/MUSIC/MUSIC_T.P", !__i*5)-$470000
+		!__pg #= !__a>>15
+		dl !{sec_MUSIC_C!{__pg}_cpu}+(!__a&$7FFF)
+		dw readfile2("data/RLDATA/MUSIC/MUSIC_T.P", !__i*5+3)
 		!__i #= !__i+1
 	endwhile
 
 ;
 ;	* * * * * * *       MUSIC TURBO SOUNDEFFECTS TABLE       * * * * * * *
 ;
+;	(this port) Unpacked (tools/musicpage.py), with the CPU addresses of the
+;	data: copied to _MusicTurboTable by _InitMusicDriver.  BWave#, data address
+;	(bank 0: unused entry), #bytes.
+;
 __MusicTurboTable:
-	incbin "data/RLDATA/MUSIC/MUSIC_O.C"
+	!__n #= filesize("data/RLDATA/MUSIC/MUSIC_O.P")/6
+	!__i #= 0
+	while !__i < !__n
+		db readfile1("data/RLDATA/MUSIC/MUSIC_O.P", !__i*6)
+		if readfile1("data/RLDATA/MUSIC/MUSIC_O.P", !__i*6+3) == 0
+			dl readfile3("data/RLDATA/MUSIC/MUSIC_O.P", !__i*6+1)
+		else
+			!__a #= readfile3("data/RLDATA/MUSIC/MUSIC_O.P", !__i*6+1)-$470000
+			!__pg #= !__a>>15
+			dl !{sec_MUSIC_C!{__pg}_cpu}+(!__a&$7FFF)
+		endif
+		dw readfile2("data/RLDATA/MUSIC/MUSIC_O.P", !__i*6+4)
+		!__i #= !__i+1
+	endwhile
+__MusicTurboTableE:
 
 	%section(MUSIC_DRIVER)
 
@@ -81,10 +101,10 @@ __MusicTurboTable:
 _InitMusicDriver:
 	rep #$30		; mode 'AX!'
 	phb
-	ldx.w #lo16(__MusicTurboTable)	; DeCompress TURBOTABLE
-	lda.w #(bank(_MusicTurboTable)<<8)|bank(__MusicTurboTable)
-	ldy.w #lo16(_MusicTurboTable)
-	jsl.l _DeCompressTurbo	; DeCompress + relocate (musicdat.asm)
+	ldx.w #lo16(__MusicTurboTable)	; Copy TURBOTABLE (this port: unpacked, relocated
+	ldy.w #lo16(_MusicTurboTable)	;  when built, see above)
+	lda.w #(__MusicTurboTableE-__MusicTurboTable-1)
+	mvn bank(_MusicTurboTable),bank(__MusicTurboTable)	; src,dst = ^__MusicTurboTable,^_MusicTurboTable
 ;
 	ldx.w #lo16(_MusicBoot)	; DeCompress BOOT Code
 	lda.w #(bank(_MDDeCompBuffer)<<8)|bank(_MusicBoot)
@@ -419,7 +439,7 @@ _SDCL600:
 ;
 _SendDriverCommand:
 ;__SendDriverCommand	equ	((**&$00ff8000)<<1)+(**&$7fff)+$8000
-	__SendDriverCommand = $5C3729
+	__SendDriverCommand = $5C374B
 	assert (__SendDriverCommand&$FFFFFF) == ((((snestopc(realbase())&$00FFFFFF)+$400000))&$FFFFFF), "cached constant __SendDriverCommand is stale (tools/fixup.py)"
 	ldx.w #$2800	; .X = TimeOut Counter
 ;
@@ -445,7 +465,7 @@ _SDC220:
 	; dpr 0
 _SendDriverCommandQuick:
 ;__SendDriverCommandQuick	equ	((**&$00ff8000)<<1)+(**&$7fff)+$8000
-	__SendDriverCommandQuick = $5C3741
+	__SendDriverCommandQuick = $5C3763
 	assert (__SendDriverCommandQuick&$FFFFFF) == ((((snestopc(realbase())&$00FFFFFF)+$400000))&$FFFFFF), "cached constant __SendDriverCommandQuick is stale (tools/fixup.py)"
 	if usePAL == 0
 	ldx.w #40	; .X = TimeOut Counter
